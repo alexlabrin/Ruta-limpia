@@ -1,0 +1,76 @@
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #f4f6f9;
+}
+
+.titulo-principal {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1b365d;
+}
+
+.subtitulo {
+    -fx-font-size: 12px;
+    -fx-text-fill: #5c6b73;
+}
+
+.panel-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 8px;
+    -fx-border-color: #dce3ea;
+    -fx-border-radius: 8px;
+    -fx-padding: 14px;
+}
+
+.boton-primario {
+    -fx-background-color: #1f6feb;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-padding: 7px 14px;
+    -fx-cursor: hand;
+}
+
+.boton-primario:hover {
+    -fx-background-color: #1758bd;
+}
+
+.boton-secundario {
+    -fx-background-color: #e9eef4;
+    -fx-text-fill: #1f2937;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-padding: 7px 14px;
+    -fx-cursor: hand;
+}
+
+.boton-secundario:hover {
+    -fx-background-color: #d5dfe9;
+}
+
+.boton-peligro {
+    -fx-background-color: #d93025;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-padding: 7px 14px;
+    -fx-cursor: hand;
+}
+
+.boton-peligro:hover {
+    -fx-background-color: #b32319;
+}
+
+/* Variante I2: estilos por estado en las filas de la tabla */
+.table-row-cell.fila-pendiente {
+    -fx-background-color: #fff8e1;
+}
+
+.table-row-cell.fila-en-proceso {
+    -fx-background-color: #e3f2fd;
+}
+
+.table-row-cell.fila-finalizada {
+    -fx-background-color: #e8f5e9;
+}

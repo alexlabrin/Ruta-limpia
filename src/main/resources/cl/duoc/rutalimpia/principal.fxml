@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.rutalimpia.controller.PrincipalController"
+            prefWidth="980.0" prefHeight="620.0">
+
+    <top>
+        <VBox spacing="10.0">
+            <padding>
+                <Insets top="16.0" right="18.0" bottom="10.0" left="18.0"/>
+            </padding>
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <VBox spacing="2.0">
+                    <Label text="RutaLimpia · Gestión de Solicitudes" styleClass="titulo-principal"/>
+                    <Label text="Control de servicios de limpieza de vidrios y tapices" styleClass="subtitulo"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="+ Nueva Solicitud" onAction="#onNuevaSolicitud" styleClass="boton-primario"/>
+            </HBox>
+
+            <HBox spacing="10.0" alignment="CENTER_LEFT" styleClass="panel-card">
+                <Label text="Buscar (código o entidad):"/>
+                <TextField fx:id="txtBuscar" promptText="Ej: LIM-0001 o Mirador..." prefWidth="250.0"/>
+                <Label text="Filtrar por estado:"/>
+                <ComboBox fx:id="cmbFiltroEstado" prefWidth="150.0"/>
+                <Button text="Limpiar filtros" onAction="#onLimpiarFiltros" styleClass="boton-secundario"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblContador" text="0 solicitudes" styleClass="subtitulo"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="10.0">
+            <padding>
+                <Insets top="0.0" right="18.0" bottom="10.0" left="18.0"/>
+            </padding>
+            <TableView fx:id="tblOrdenes" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="95.0"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="130.0"/>
+                    <TableColumn fx:id="colContratante" text="Entidad Relacionada" prefWidth="230.0"/>
+                    <TableColumn fx:id="colVisitas" text="Visitas" prefWidth="65.0"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="110.0"/>
+                    <TableColumn fx:id="colValor" text="Valor" prefWidth="105.0"/>
+                    <TableColumn fx:id="colResumen" text="Detalle Polimórfico (Resumible)" prefWidth="210.0"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox spacing="10.0" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="6.0" right="18.0" bottom="16.0" left="18.0"/>
+            </padding>
+            <Button text="Editar Seleccionada" onAction="#onEditarSolicitud" styleClass="boton-secundario"/>
+            <Button text="Eliminar Seleccionada" onAction="#onEliminarSolicitud" styleClass="boton-peligro"/>
+            <Button text="Ver Resumen Completo" onAction="#onVerResumen" styleClass="boton-secundario"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Estados: Amarillo = Pendiente | Azul = En proceso | Verde = Finalizada" styleClass="subtitulo"/>
+        </HBox>
+    </bottom>
+</BorderPane>
