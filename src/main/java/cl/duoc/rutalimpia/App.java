@@ -1,38 +1,35 @@
 package cl.duoc.rutalimpia;
 
-import cl.duoc.rutalimpia.dao.ContratanteDAO;
-import cl.duoc.rutalimpia.dao.ContratanteDAOImpl;
-import cl.duoc.rutalimpia.model.Contratante;
+import cl.duoc.rutalimpia.controller.PrincipalController;
+import cl.duoc.rutalimpia.service.RutaLimpiaService;
+import java.net.URL;
 import javafx.application.Application;
-import javafx.geometry.Insets;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Label;
-import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import java.util.List;
 
 public class App extends Application {
 
     @Override
-    public void start(Stage stage) {
-        Label lblEstado = new Label("Verificando conexión con MySQL...");
-        lblEstado.setStyle("-fx-font-size: 14px; -fx-font-weight: bold;");
+    public void start(Stage stage) throws Exception {
+        FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("/cl/duoc/rutalimpia/principal.fxml"));
+        Parent root = loader.load();
 
-        try {
-            ContratanteDAO dao = new ContratanteDAOImpl();
-            List<Contratante> contratantes = dao.listarTodos();
-            lblEstado.setText("Conectado a MySQL. Contratantes registrados: " + contratantes.size());
-            lblEstado.setStyle("-fx-text-fill: #1b7e3c; -fx-font-size: 14px; -fx-font-weight: bold;");
-        } catch (Exception e) {
-            lblEstado.setText("Error de conexión: " + e.getMessage());
-            lblEstado.setStyle("-fx-text-fill: #c62828; -fx-font-size: 14px; -fx-font-weight: bold;");
+        PrincipalController controller = loader.getController();
+        controller.inicializarServicio(new RutaLimpiaService());
+
+        Scene scene = new Scene(root, 1080, 680);
+        URL cssUrl = getClass().getResource("/cl/duoc/rutalimpia/estilos.css");
+        if (cssUrl != null) {
+            scene.getStylesheets().add(cssUrl.toExternalForm());
         }
 
-        VBox root = new VBox(12, new Label("RutaLimpia - Gestión de Servicios"), lblEstado);
-        root.setPadding(new Insets(24));
-
-        stage.setTitle("RutaLimpia");
-        stage.setScene(new Scene(root, 480, 180));
+        stage.setTitle("RutaLimpia - Gestión de Solicitudes de Limpieza");
+        stage.setMinWidth(900);
+        stage.setMinHeight(600);
+        stage.setScene(scene);
         stage.show();
     }
 }
