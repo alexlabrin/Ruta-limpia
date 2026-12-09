@@ -11,7 +11,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-/** Acceso a la tabla contratante con JDBC. */
 public class ContratanteDAOImpl implements ContratanteDAO {
 
     private static final String SELECT_BASE =

@@ -19,7 +19,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-/** Acceso a la tabla orden_limpieza con JDBC. */
 public class OrdenLimpiezaDAOImpl implements OrdenLimpiezaDAO {
 
     // Ids de la tabla tipo_orden
